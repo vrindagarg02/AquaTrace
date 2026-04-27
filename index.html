@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="aqua.css">
+  <title>AquaTrace — Water Usage Monitor</title>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HERO HEADER -->
+  <div class="hero">
+    <span class="hero-icon">💧</span>
+    <h1>AquaTrace</h1>
+    <p class="hero-sub">Track · Save · Sustain — SDG Goal 6: Clean Water</p>
+  </div>
+
+  <!-- SET DAILY LIMIT -->
+  <div class="section">
+    <h2>Set Daily Limit</h2>
+    <input type="number" id="limitInput" placeholder="Enter litres (e.g. 150)">
+    <button onclick="setLimit()">Set Limit</button>
+    <p id="limitMsg"></p>
+  </div>
+
+  <!-- TODAY'S USAGE -->
+  <div class="section">
+    <h2>Today's Usage</h2>
+    <p class="usage-line">
+      Used: <span id="usedDisplay">0</span> L /
+      <span id="limitDisplay">Not set</span> L
+    </p>
+    <div class="bar-track">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+    <p id="statusMsg"></p>
+  </div>
+
+  <!-- LOG ACTIVITY -->
+  <div class="section">
+    <h2>Log Activity</h2>
+    <select id="activitySelect">
+      <option value="">-- Select Activity --</option>
+      <option value="Shower|60">🚿 Shower (60L)</option>
+      <option value="Bath|150">🛁 Bath (150L)</option>
+      <option value="Toilet|9">🚽 Toilet (9L)</option>
+      <option value="Dishes|18">🍽️ Dishes (18L)</option>
+      <option value="Laundry|50">👕 Laundry (50L)</option>
+      <option value="Drinking|2">🥤 Drinking (2L)</option>
+      <option value="Cooking|8">🍳 Cooking (8L)</option>
+      <option value="Garden|100">🌱 Garden (100L)</option>
+    </select>
+
+    <p>Or enter custom activity:</p>
+    <input type="text" id="customName" placeholder="Activity name">
+    <input type="number" id="customLitres" placeholder="Litres">
+    <br><br>
+    <button onclick="logActivity()">+ Log Activity</button>
+  </div>
+
+  <!-- TODAY'S LOG -->
+  <div class="section">
+    <h2>Today's Log</h2>
+    <ul id="logList">
+      <li>No activities logged yet.</li>
+    </ul>
+    <button onclick="clearLog()">Clear Log</button>
+  </div>
+
+</div>
+
+<script src="aqua.js"></script>
+</body>
+</html>
